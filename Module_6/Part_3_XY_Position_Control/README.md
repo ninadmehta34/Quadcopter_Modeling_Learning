@@ -123,10 +123,8 @@ Even though ζ > 1, it overshoots by about **8%** (peak ≈ 1.08 at t ≈ 1.25 s
 
 | Test | Predicted | Scope |
 |---|---|---|
-| Roll step 0.087 rad, at t = 2 s | 1.063 × 0.087 = 0.0925 rad | 0.0924 rad ✓ |
-| Yaw step 0.5 rad, at t = 2.4 s | 1.051 × 0.5 = 0.525 rad | 0.523 rad ✓ |
-
-N = 100 puts the derivative filter pole at s = −100, about 30× faster than the loop, so it can be ignored here.
+| Roll step 0.087 rad, at t = 2 s | 1.063 × 0.087 = 0.0925 rad | 0.0924 rad  |
+| Yaw step 0.5 rad, at t = 2.4 s | 1.051 × 0.5 = 0.525 rad | 0.523 rad  |
 
 ---
 
@@ -178,12 +176,12 @@ F     = −2.4525 + M·c         = [−2.5025, −2.4025, −2.4025, −2.5025]
 F back = ω·|ω|                = [−2.5025, −2.4025, −2.4025, −2.5025]
 
 Fz = −2.5025 − 2.4025 − 2.4025 − 2.5025 = −9.81
-Mx = −F1 + F2 + F3 − F4 = 2.5025 − 2.4025 − 2.4025 + 2.5025 = 0.2 = 2τφ  ✓
+Mx = −F1 + F2 + F3 − F4 = 2.5025 − 2.4025 − 2.4025 + 2.5025 = 0.2 = 2τφ 
 My = −F1 − F2 + F3 + F4 = 2.5025 + 2.4025 − 2.4025 − 2.5025 = 0
 Mz = ω1² − ω2² + ω3² − ω4² = 2.5025 − 2.4025 + 2.4025 − 2.5025 = 0
 ```
 
-The left rotors (1, 4) push harder, so the left side rises: positive roll, right side down. In the climb case, the 6DOF sees −10.81 + 9.81 = −1.0 N, so z̈ = −1.0 m/s² (upwards) = 2T ✓.
+The left rotors (1, 4) push harder, so the left side rises: positive roll, right side down. In the climb case, the 6DOF sees −10.81 + 9.81 = −1.0 N, so z̈ = −1.0 m/s² (upwards) = 2T.
 
 Roll and pitch always pair one CW and one CCW rotor, so their reaction torques cancel and Mz = 0. Only the yaw command speeds up a same-spin pair (1 and 3).
 
@@ -256,8 +254,8 @@ Altitude settles at 10 m (z = −10) within about 2 s. At t = 5 s the X and Y st
 ## Things that tripped me up
 
 - **Saturation defaults.** New Saturation blocks default to ±0.5. That clipped every rotor speed to the same value, so no moments could form. Setting the limits to ±300 (as in the original) fixed it.
-- **Solver settings.** With the PD filter at N = 100 (0.01 s time constant), a coarser solver made the altitude loop chatter, and that showed up as a 0.5 m steady offset. Copying the original's solver settings fixed it.
-- **Signs.** NED makes thrust negative, pitch needs a minus to move forward, and ω carries the force sign rather than the spin direction. Checking each block with hand calculations was the only way to keep these straight.
+- **Solver settings.** With the PD filter at N = 100 (0.01 s time constant), a coarser solver made the altitude loop chatter. Copying the original's solver settings fixed it.
+- **Signs.** NED makes thrust negative, pitch needs a minus to move forward, and ω carries the force sign rather than the spin direction.
 
 ## How to run
 
