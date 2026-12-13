@@ -38,3 +38,12 @@ codegen/
 # SimBiology backup files
 *.sbproj.backup
 *.sbproj.bak
+
+/Data/
+/module_6_Extra/
+*.docx
+*.fig
+*.mat
+/QuadcopterMovement.ipynb
+/UAV_Hover_Sim_try.slx
+/UAV_Sim_Mod.slx
