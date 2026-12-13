@@ -10,9 +10,11 @@ clear quad_m W w
 % changing the below lines to look for data file manually
 %load x_quad_params.mat quad_m W w
 % Construct the full path to the data file
-rootPath = fullfile(pwd);
-fileloc = fullfile(rootPath, 'Data', 'x_quad_params.mat');
+rootPath   = fullfile('Module_5', '..');
+fileloc    = fullfile(rootPath, 'x_quad_params.mat')
 
+% Normalize the path (resolves '..' cleanly)
+fileloc = fullfile(fileloc);
 
 if ~exist(fileloc, 'file')
     error('Parameter file not found: %s', fileloc);

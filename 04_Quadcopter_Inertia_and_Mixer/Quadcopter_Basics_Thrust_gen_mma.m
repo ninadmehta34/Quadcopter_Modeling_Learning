@@ -218,9 +218,12 @@ disp(['Q_z = ', num2str(f(4)), ' N*m  (should be ~0)']);
 thrust_error = f(1) - W;
 disp(['Thrust - Weight = ', num2str(thrust_error), ' N  (should be 0)']);
 
+w = [0 0 0 0]; % Initial rotation speeds
+
 %% 8. Save Parameters for Reuse (Module 5)
 % Save all computed parameters to a .mat file for use in QuadcopterMovement
-save('quad_params.mat', 'M', 'm', 'Rval', 'r', 'Ixx', 'Iyy', 'Izz', ...
-     'quad_m', 'W', 'kT', 'km', 'g');
-disp('Parameters saved to quad_params.mat');
+save('x_quad_params.mat', 'M', 'm', 'Rval', 'r', 'Ixx', 'Iyy', 'Izz', ...
+     'quad_m', 'W', 'kT', 'km', 'g','w');
+%save('x_quad_params.mat', "M","m","R","r","Ixx","Iyy","Izz","quad_m","W","kT","km","g","w");
+disp('Parameters saved to x_quad_params.mat');
 
