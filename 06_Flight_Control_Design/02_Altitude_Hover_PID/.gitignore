@@ -2,3 +2,6 @@ slprj/
 *.slxc
 *.autosave
 *.asv
+*.webm
+*.mat
+*.fig
